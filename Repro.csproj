@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- A: exact pin. NuGet "[x]" form. Visual Studio treats this as "do not move".
+         Question under test: does Renovate open a PR to [13.0.3]? -->
+    <PackageReference Include="Newtonsoft.Json" Version="[13.0.1]" />
+
+    <!-- B: bare version. NuGet treats this as ">= 4.0.1" (a range).
+         With rangeStrategy=bump (the new nuget default) this should bump to the latest. -->
+    <PackageReference Include="Serilog" Version="4.0.1" />
+
+    <!-- C: explicit min-only range "[x,)". A range; should update its lower bound. -->
+    <PackageReference Include="Polly" Version="[8.4.0,)" />
+  </ItemGroup>
+
+</Project>
