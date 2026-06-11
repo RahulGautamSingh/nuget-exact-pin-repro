@@ -11,7 +11,7 @@
 
     <!-- B: bare version. NuGet treats this as ">= 4.0.1" (a range).
          With rangeStrategy=bump (the new nuget default) this should bump to the latest. -->
-    <PackageReference Include="Serilog" Version="4.0.1" />
+    <PackageReference Include="Serilog" Version="4.3.1" />
 
     <!-- C: explicit min-only range "[x,)". A range; should update its lower bound. -->
     <PackageReference Include="Polly" Version="[8.4.0,)" />
